@@ -43,13 +43,13 @@ class ButtonService :
   Uses ButtonHandler for basic button IO functions.
   */
   constructor --gpio 
-      --debounce-ms/int=null
+      --debounce-ms/int=120
       --low_active=null
       --logger /log.Logger = (log.default.with_name "button-service")
       :
     
     logger_ = logger
-    button = ButtonHandler --gpio=gpio --low-active=low-active --debounce-ms=120
+    button = ButtonHandler --gpio=gpio --low-active=low-active --debounce-ms=debounce-ms
 
     if DEBUG:
       log_ """
